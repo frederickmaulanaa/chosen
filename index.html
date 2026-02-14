@@ -200,25 +200,25 @@
             flippedCards = [];
         }
 
-        function mulaiAnimasiTeks() {
-            let instance = new TypeIt("#kalimat", {
-                speed: 60,
-                deleteSpeed: 40,
-                waitUntilVisible: true,
-                cursor: true,
-            });
-
-            kumpulanPesan.forEach((text, index) => {
-                instance.type(text).pause(1500);
-                if (index < kumpulanPesan.length - 1) {
-                    instance.delete();
-                }
-            });
-
-            instance.exec(() => {
-                document.getElementById('Tombol').style.display = "block";
-                setInterval(createHeart, 400);
-            }).go();
+       function mulaiAnimasiTeks() {
+          let instance = new TypeIt("#kalimat", {
+            speed: 60,
+            deleteSpeed: 40,
+            waitUntilVisible: true,
+            cursor: true,
+            lifeLike: false
+          });
+        
+          kumpulanPesan.forEach((text, index) => {
+            instance.type(text).pause(1500);
+            if (index < kumpulanPesan.length - 1) {
+              instance.delete(null, { delay: 300 });
+            }
+          });
+        
+          instance.exec(() => {
+            setInterval(createHeart, 400);
+          }).go();
         }
 
         function createHeart() {
